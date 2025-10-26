@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gugê - Caixa: Registro de Crédito</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* DEFINIÇÃO DE CORES DA GUGÊ (Mesmo padrão do Admin) */
+        :root {
+            --cor-principal: #D02B2E; /* Vermelho Gugê */
+            --cor-secundaria: #004085; /* Azul Escuro */
+            --cor-sucesso: #4CAF50;
+            --cor-perigo: #EF5350;
+            --cor-fundo-site: #6F4E37; /* Marrom Café */
+            --cor-fundo-container: #ffffff; 
+            --cor-texto: #212529;
+            --cor-borda: #dee2e6; /* Borda mais clara */
+            --sombra-caixa: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos Gerais (Mobile-First) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo-site);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 15px; 
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Centraliza verticalmente */
+            min-height: 100vh;
+            font-size: 16px;
+        }
+
+        .container {
+            background-color: var(--cor-fundo-container);
+            padding: 25px; 
+            border-radius: 12px;
+            box-shadow: var(--sombra-caixa);
+            max-width: 550px; /* Mais estreito para focar no Caixa */
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--cor-principal);
+            font-weight: 900;
+            margin-bottom: 5px;
+            padding-bottom: 0;
+            border-bottom: none;
+            font-family: 'Pacifico', cursive; 
+            font-size: 2.5em; 
+            text-align: center;
+        }
+        
+        h1 small {
+            display: block;
+            font-size: 0.4em; 
+            color: var(--cor-secundaria); 
+            font-weight: 700; 
+            margin-top: -5px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        h2 {
+            color: var(--cor-secundaria); 
+            font-size: 1.5em;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* Formulário */
+        form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        form input[type="number"], 
+        form input[type="text"], /* Adicionado input type text */
+        form select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1.2em; /* Fonte maior para input de valor */
+        }
+        
+        #valor-uso-caixa {
+            font-weight: 700;
+            color: var(--cor-principal); /* Destaca o valor */
+        }
+
+        form button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background-color: var(--cor-principal);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+
+        form button[type="submit"]:hover {
+            background-color: #a02022; 
+        }
+
+        /* Mensagens de Status */
+        .status-message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .status-message.success {
+            background-color: #d4edda;
+            color: var(--cor-sucesso);
+            border: 1px solid var(--cor-sucesso);
+        }
+        .status-message.error {
+            background-color: #f8d7da;
+            color: var(--cor-perigo);
+            border: 1px solid var(--cor-perigo);
+        }
+
+        /* MEDIA QUERY PARA DESKTOP */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.5em; 
+            }
+            h2 {
+                 font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gugê</h1>
+        <h2>Registro de Crédito de Funcionário</h2>
+
+        <form id="form-uso-caixa">
+            <label for="uso-funcionario-id-caixa">Funcionário (Crédito Disponível):</label>
+            <select id="uso-funcionario-id-caixa" required>
+                </select>
+            
+            <label for="nome-comprador">Comprador (Nome):</label>
+            <input type="text" id="nome-comprador" placeholder="Se vazio, usa 'Compra Padaria/Conveniência'" value="">
+
+            <label for="valor-uso-caixa">Valor da Compra (R$):</label>
+            <input type="number" id="valor-uso-caixa" min="0.01" step="0.01" required>
+
+            <button type="submit">DEBITAR CRÉDITO</button>
+        </form>
+
+        <div id="uso-status" class="status-message"></div>
+    </div>
+
+    <script>
+        let funcionarios = [];
+        const STORAGE_KEY = 'funcionariosData';
+        const CREDITO_MENSAL_PADRAO = 150.00; 
+
+        // ======================================================================
+        // 1. GESTÃO DE DADOS E UTILS
+        // ======================================================================
+
+        function carregarFuncionarios() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (data) {
+                funcionarios = JSON.parse(data);
+            } else {
+                funcionarios = [];
+            }
+        }
+
+        function salvarFuncionarios() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(funcionarios));
+        }
+        
+        function formatarMoeda(valor) {
+            if (typeof valor !== 'number') {
+                valor = 0;
+            }
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // ======================================================================
+        // 2. FUNÇÕES DO CAIXA
+        // ======================================================================
+
+        /**
+         * Preenche o select de funcionários mostrando o crédito restante.
+         */
+        function preencherSelectFuncionarios() {
+            const select = document.getElementById('uso-funcionario-id-caixa');
+            select.innerHTML = '<option value="">Selecione o Funcionário</option>';
+
+            funcionarios.sort((a, b) => a.nome.localeCompare(b.nome));
+
+            funcionarios.forEach(f => {
+                const creditoRestante = f.creditoMensalRestante || 0;
+                const option = document.createElement('option');
+                option.value = f.id;
+                option.textContent = `${f.nome} (Saldo: ${formatarMoeda(creditoRestante)})`;
+                
+                // Desabilita funcionário sem crédito
+                if (creditoRestante <= 0) {
+                     option.disabled = true;
+                     option.textContent += ' - SALDO ZERADO';
+                }
+                
+                select.appendChild(option);
+            });
+        }
+
+        /**
+         * Registra o uso do crédito e atualiza o saldo.
+         */
+        function registrarUso(event) {
+            event.preventDefault();
+
+            const id = parseInt(document.getElementById('uso-funcionario-id-caixa').value);
+            const valor = parseFloat(document.getElementById('valor-uso-caixa').value);
+            const nomeComprador = document.getElementById('nome-comprador').value.trim();
+            const statusDiv = document.getElementById('uso-status');
+            
+            // Define a descrição com base no comprador
+            const descricao = nomeComprador 
+                ? `Compra efetuada por ${nomeComprador}` 
+                : 'Compra Padaria/Conveniência';
+
+
+            statusDiv.className = 'status-message';
+            statusDiv.textContent = '';
+            
+            if (!id || valor <= 0) {
+                 statusDiv.classList.add('error');
+                 statusDiv.textContent = 'Erro: Selecione um funcionário e insira um valor válido.';
+                 return;
+            }
+
+            const funcIndex = funcionarios.findIndex(f => f.id === id);
+            if (funcIndex === -1) {
+                statusDiv.classList.add('error');
+                statusDiv.textContent = 'Erro: Funcionário não encontrado.';
+                return;
+            }
+            
+            const func = funcionarios[funcIndex];
+
+            // 1. Validação do Saldo
+            if (valor > func.creditoMensalRestante) {
+                statusDiv.classList.add('error');
+                statusDiv.textContent = `Uso negado! Valor (${formatarMoeda(valor)}) excede o saldo restante (${formatarMoeda(func.creditoMensalRestante)}).`;
+                return;
+            }
+
+            // 2. Dedução e Registro
+            func.creditoMensalRestante -= valor;
+            
+            // Adiciona o registro no histórico
+            const registro = {
+                registroId: Date.now() + Math.random(), 
+                data: new Date().toLocaleDateString('pt-BR'),
+                tipo: 'Crédito Mensal',
+                valor: valor,
+                descricao: descricao // Usa a descrição dinâmica
+            };
+            if (!func.registrosUso) func.registrosUso = [];
+            func.registrosUso.push(registro);
+
+
+            // 3. Salvar e Atualizar Interface
+            salvarFuncionarios();
+            document.getElementById('form-uso-caixa').reset();
+            statusDiv.classList.add('success');
+            statusDiv.textContent = `Compra de ${formatarMoeda(valor)} registrada para ${func.nome} (${descricao.split(' por ')[1] || 'Funcionário'}). Saldo atualizado.`;
+            
+            preencherSelectFuncionarios();
+            // Garante que a mensagem de status fique visível por um tempo
+            setTimeout(() => statusDiv.style.display = 'none', 5000); 
+            statusDiv.style.display = 'block';
+        }
+
+
+        // ======================================================================
+        // 3. INICIALIZAÇÃO E SINCRONIZAÇÃO
+        // ======================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarFuncionarios();
+            preencherSelectFuncionarios();
+
+            document.getElementById('form-uso-caixa').addEventListener('submit', registrarUso);
+            
+            // Listener para Sincronização em tempo real (Admin -> Caixa).
+            // Se o Admin cadastrar/renovar, o Caixa atualiza automaticamente.
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_KEY) {
+                    carregarFuncionarios();
+                    preencherSelectFuncionarios();
+                    const statusDiv = document.getElementById('uso-status');
+                    statusDiv.textContent = 'Lista de funcionários atualizada (via Sistema de Gestão)!';
+                    statusDiv.className = 'status-message success';
+                    setTimeout(() => statusDiv.style.display = 'none', 3000); 
+                    statusDiv.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

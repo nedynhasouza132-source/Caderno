@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gugê Pães e Conveniência 
+    Gestão de Créditos</title>
+    
+    
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* DEFINIÇÃO DE CORES DA GUGÊ */
+        :root {
+            --cor-principal: #D02B2E; /* Vermelho Gugê (Destaque) */
+            --cor-secundaria: #004085; /* AZUL ESCURO REFORÇADO */
+            --cor-sucesso: #4CAF50;
+            --cor-perigo: #EF5350;
+            --cor-aviso: #FFC107;
+            --cor-fundo-site: #6F4E37; /* Marrom Café (Fundo do Site) */
+            --cor-fundo-container: #ffffff; /* Fundo do Container (Branco) */
+            --cor-texto: #212529;
+            --cor-borda: #dee2e6;
+            --sombra-caixa: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+/* --- INÍCIO: NOVOS ESTILOS PARA O SELETOR DE FUNCIONÁRIOS (CINZA CLARO TRANSPARENTE) --- */
+        
+        #uso-funcionario-id, #historico-funcionario-id {
+            /* FUNDO CINZA CLARO TRANSPARENTE */
+            background-color: rgba(248, 249, 250, 0.7) !important; 
+            color: var(--cor-texto) !important; /* TEXTO PADRÃO (Cinza Escuro) */
+            
+            /* Borda, padding e sombra mantidos para o visual ser igual aos outros inputs */
+            border: 1px solid var(--cor-borda) !important; 
+            border-radius: 6px !important; 
+            
+            padding: 12px 10px !important; 
+            font-size: 1em !important; 
+            font-weight: 600 !important; 
+            
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important; 
+        }
+
+        /* Aplica o estilo de interatividade (hover/focus) */
+        #uso-funcionario-id:hover, #uso-funcionario-id:focus,
+        #historico-funcionario-id:hover, #historico-funcionario-id:focus {
+            background-color: #f8f9fa !important; /* Fundo opaco (sólido) no Hover */
+            border-color: var(--cor-secundaria) !important; /* Borda Azul Escuro no foco/hover */
+        }
+        
+        /* --- FIM: NOVOS ESTILOS PARA O SELETOR DE FUNCIONÁRIOS --- */
+        /* Estilos Gerais (Foco em Mobile/Padrão) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo-site); 
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 15px; 
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-size: 16px; 
+        }
+
+        .container {
+            background-color: var(--cor-fundo-container); 
+            padding: 20px; 
+            border-radius: 12px;
+            box-shadow: var(--sombra-caixa);
+            max-width: 1100px; 
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--cor-principal); 
+            font-weight: 900;
+            margin-bottom: 5px;
+            padding-bottom: 0;
+            border-bottom: none;
+            font-family: 'Pacifico', cursive; 
+            font-size: 2.5em; 
+            text-align: center; /* Centralizando o título também */
+        }
+        
+        h1 small {
+            display: block;
+            font-size: 0.4em; 
+            color: var(--cor-secundaria); 
+            font-weight: 700; 
+            margin-top: -5px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        h2 {
+            color: var(--cor-principal); 
+            font-size: 1.3em;
+            border-bottom: 2px solid var(--cor-borda);
+            padding-bottom: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Mensagem de boas-vindas na home */
+        .welcome-message {
+            text-align: center;
+            padding: 40px 10px; /* Aumentei o padding */
+            font-size: 1.1em;
+            color: #6c757d;
+        }
+
+        /* Abas Responsivas */
+        .tabs {
+            display: flex;
+            margin-bottom: 0;
+            border-bottom: 2px solid var(--cor-borda);
+            overflow-x: auto; 
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+            min-height: 40px; 
+        }
+
+        .tab-button {
+            flex-shrink: 0; 
+            background-color: #e9ecef;
+            border: none;
+            padding: 10px 15px; 
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px; 
+            margin-right: 5px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            color: var(--cor-texto);
+            border: 1px solid transparent;
+            border-bottom: none;
+        }
+
+        .tab-button.active {
+            background-color: var(--cor-secundaria); /* AZUL ESCURO NAS ABAS ATIVAS */
+            color: white;
+            border-color: var(--cor-secundaria);
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab-content {
+            padding: 20px 0 0 0;
+        }
+
+        /* Formulários e Inputs Aprimorados */
+        form label {
+            display: block; /* Garante que a label ocupe a linha toda */
+            margin-top: 15px; /* Mais espaço entre campos */
+            margin-bottom: 5px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+form input[type="text"], 
+        form input[type="number"], 
+        form select {
+    
+            width: 100%;
+            padding: 12px; /* Inputs maiores */
+            margin-top: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em; 
+        }
+        
+        form button[type="submit"] {
+            padding: 12px 15px; /* Botões maiores e mais visíveis */
+            margin-top: 25px;
+            background-color: var(--cor-principal);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        /* Tabela Principal e Histórico (Força scroll em mobile) */
+        #listagem table, #historico table {
+            display: block; 
+            overflow-x: auto;
+            white-space: nowrap; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #tabela-funcionarios th, #tabela-historico th {
+            background-color: var(--cor-secundaria); /* Azul Escuro no Cabeçalho */
+            color: white; 
+            padding: 12px 10px; /* Mais padding no cabeçalho */
+            font-size: 1em;
+        }
+
+        /* Outros estilos de tabelas */
+        #tabela-funcionarios {
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        #tabela-funcionarios td {
+            padding: 10px 8px; 
+            font-size: 0.95em;
+            border-bottom: 1px solid var(--cor-borda);
+            vertical-align: middle;
+            text-align: left;
+        }
+        
+        /* Contêiner de Renovações */
+        .renovacao-container {
+            padding: 15px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            background-color: #f0f8ff; /* Fundo mais claro para destaque */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .renovacao-container button {
+            padding: 10px 15px;
+            background-color: var(--cor-secundaria); 
+            color: white; 
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .renovacao-container .btn-renovar-mensal {
+             background-color: var(--cor-principal); 
+        }
+        
+        /* MEDIA QUERY PARA DESKTOP (Telas Maiores que 768px) */
+        @media (min-width: 768px) {
+            body {
+                padding: 30px 20px;
+            }
+            .container {
+                padding: 40px;
+            }
+            h1 {
+                font-size: 3.5em; 
+            }
+            h1 small {
+                font-size: 0.35em;
+                margin-top: -10px;
+            }
+            .tab-button {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+            /* Remove o forçar do scroll em desktop */
+            #listagem table, #historico table {
+                display: table;
+                overflow-x: visible;
+                white-space: normal; 
+            }
+        }
+        
+        /* Estilos menores (mantidos) */
+        #tabela-funcionarios tr:nth-child(even) { background-color: #f7f7f7; }
+        #tabela-funcionarios tr:hover { background-color: #fff3cd; }
+        .action-buttons button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-edit { background-color: var(--cor-aviso); color: var(--cor-texto); }
+        .btn-delete { background-color: var(--cor-perigo); color: white; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 500px;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .close-button:hover, .close-button:focus {
+            color: var(--cor-principal);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        #tabela-historico th {
+             background-color: #6c757d;
+             color: white;
+        }
+        #tabela-historico td {
+             border-bottom: 1px solid var(--cor-borda);
+             vertical-align: middle;
+        }
+        #tabela-historico tr:hover {
+             background-color: #ffe0e0 !important;
+        }
+        #tabela-historico tr[style*="#fffbe6"] {
+             background-color: #fff8e1 !important;
+        }
+        .btn-delete-record {
+            background-color: var(--cor-perigo);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gugê <small>Pães e Conveniência</small></h1>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(this, 'home')">Início</button>
+            <button class="tab-button" onclick="openTab(this, 'cadastro')">Cadastro</button>
+            <button class="tab-button" onclick="openTab(this, 'uso-credito')">Registro de Uso</button>
+            <button class="tab-button" onclick="openTab(this, 'listagem')">Gestão de Saldo</button>
+            <button class="tab-button" onclick="openTab(this, 'historico')">Histórico de Uso</button>
+        </div>
+
+        <div id="home" class="tab-content active" style="display: block;">
+            <div class="welcome-message">
+                <h2>Bem-vindo(a) à Gestão de Créditos e Vales</h2>
+                <p>Utilize as abas acima para acessar as funcionalidades do sistema:</p>
+                <strong>Cadastrar novos funcionários, registrar usos, gerenciar saldos e consultar o histórico.</strong>
+            </div>
+        </div>
+
+        <div id="cadastro" class="tab-content" style="display: none;">
+            <h2>Cadastro de Funcionário</h2>
+            <form id="form-cadastro">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required>
+
+                <label for="cargo">Cargo:</label>
+                <input type="text" id="cargo" required>
+
+                <label for="credito-mensal">Crédito Mensal (Compras Internas):</label>
+                <input type="number" id="credito-mensal" min="0" max="500" step="0.01" value="150.00" required>
+                
+                <label for="vales-semestrais">Qtd. Vales Semestrais (Empréstimo):</label>
+                <input type="number" id="vales-semestrais" min="0" max="2" value="2" required>
+                <p class="small-info">Máximo de 2 vales por semestre (R$ 500,00 cada).</p>
+
+                <button type="submit">Cadastrar Funcionário</button>
+            </form>
+        </div>
+
+        <div id="uso-credito" class="tab-content">
+            <h2>Registro de Uso de Crédito/Vales</h2>
+            <form id="form-uso">
+                <label for="uso-funcionario-id">Funcionário:</label>
+                <select id="uso-funcionario-id" required>
+                    </select>
+
+                <label for="tipo-uso">Tipo de Uso:</label>
+                <select id="tipo-uso" required>
+                    <option value="credito">Crédito Mensal (Compra Interna)</option>
+                    <option value="vale">Vale Semestral (Empréstimo)</option>
+                </select>
+
+                <label for="valor-uso">Valor Utilizado (R$):</label>
+                <input type="number" id="valor-uso" min="0.01" step="0.01" required>
+
+                <label for="descricao-uso">Descrição/Motivo:</label>
+                <input type="text" id="descricao-uso" required>
+
+                <button type="submit">Registrar Uso</button>
+            </form>
+            <div id="uso-status" class="status-message"></div>
+        </div>
+
+        <div id="listagem" class="tab-content">
+            <h2>Listagem e Gestão de Funcionários</h2>
+
+            <div class="renovacao-container">
+                <button class="btn-renovar-mensal" onclick="renovarCicloMensal()">
+                    Renovar Crédito Mensal
+                </button>
+                
+                <button onclick="renovarCicloValesTodos()">
+                    Renovar Vales Semestrais
+                </button>
+            </div>
+
+            <table id="tabela-funcionarios">
+                <thead>
+                    <tr>
+                        <th>Nome/Cargo</th>
+                        <th>Crédito Mensal (Padaria)</th>
+                        <th>Vales Semestrais (Empréstimo)</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+        
+        <div id="historico" class="tab-content">
+            <h2>Registro Detalhado de Uso</h2>
+            <label for="historico-funcionario-id">Selecione o Funcionário:</label>
+            <select id="historico-funcionario-id" onchange="renderizarHistorico()">
+                </select>
+            <!-- BOTÕES DE IMPRESSÃO -->
+<div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <!-- Botão de histórico individual -->
+    <button onclick="imprimirHistorico()" style="
+        padding: 10px 20px;
+        background-color: var(--cor-secundaria);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    ">
+        🖨️ Imprimir Histórico Individual
+    </button>
+
+    <!-- Botão de histórico geral -->
+    <button onclick="imprimirHistoricoGeral()" style="
+        padding: 10px 20px;
+        background-color: var(--cor-principal);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    ">
+        📋 Imprimir Histórico Geral (Mensal)
+    </button>
+</div>
+
+
+            
+            <div id="historico-container">
+                <p>Selecione um funcionário para ver seu histórico.</p>
+                <table id="tabela-historico">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Valor (R$)</th>
+                            <th>Ação</th> </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-edicao" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="fecharModal('modal-edicao')">&times;</span>
+            <h2>Edição de Funcionário</h2>
+            <form id="form-edicao">
+                <input type="hidden" id="edit-id">
+
+                <label for="edit-nome">Nome:</label>
+                <input type="text" id="edit-nome" required>
+
+                <label for="edit-cargo">Cargo:</label>
+                <input type="text" id="edit-cargo" required>
+
+                <label for="edit-credito-mensal">Crédito Mensal Restante:</label>
+                <input type="number" id="edit-credito-mensal" min="0" max="500" step="0.01" required>
+                
+                <label for="edit-vales-semestrais">Vales Semestrais Restantes:</label>
+                <input type="number" id="edit-vales-semestrais" min="0" max="2" required>
+
+                <p class="small-info">A renovação de ciclo de vales é feita na aba "Gestão de Saldo".</p>
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Variável global para armazenar os funcionários
+        let funcionarios = [];
+
+        // Chaves de localStorage e Constantes
+        const STORAGE_KEY = 'funcionariosData';
+        const MAX_VALES = 2; // Máximo de 2 vales por semestre
+        const VALOR_MAX_VALE = 500.00; // Valor máximo de cada vale
+        const CREDITO_MENSAL_PADRAO = 500.00; // Valor padrão do crédito mensal
+
+        // ======================================================================
+        // 1. GESTÃO DE DADOS (localStorage)
+        // ======================================================================
+
+        function carregarFuncionarios() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (data) {
+                funcionarios = JSON.parse(data);
+                funcionarios.forEach(f => {
+                    if (!f.registrosUso) {
+                        f.registrosUso = [];
+                    }
+                    f.registrosUso.forEach(reg => {
+                        if (!reg.registroId) {
+                            reg.registroId = Date.now() + Math.random();
+                        }
+                    });
+                     // Garante os limites para compatibilidade
+                    if (typeof f.limiteCreditoMensal === 'undefined') {
+                        f.limiteCreditoMensal = CREDITO_MENSAL_PADRAO;
+                    }
+                    if (typeof f.limiteVales === 'undefined') {
+                        f.limiteVales = MAX_VALES;
+                    }
+                    if (typeof f.limiteValorVale === 'undefined') {
+                        f.limiteValorVale = VALOR_MAX_VALE;
+                    }
+                });
+            } else {
+                funcionarios = [];
+            }
+        }
+
+        function salvarFuncionarios() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(funcionarios));
+        }
+        
+        function formatarMoeda(valor) {
+            if (typeof valor !== 'number') {
+                valor = 0;
+            }
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // ======================================================================
+        // 2. FUNÇÕES DA INTERFACE (Abas e Modais)
+        // ======================================================================
+
+        function openTab(elmnt, tabName) {
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+
+            const tablinks = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            elmnt.classList.add("active");
+
+            // Recarrega os dados dinâmicos ao trocar de aba
+            if (tabName === 'listagem') {
+                renderizarTabelaFuncionarios();
+            } else if (tabName === 'uso-credito') {
+                preencherSelectFuncionarios('uso-funcionario-id', true); 
+            } else if (tabName === 'historico') {
+                preencherSelectFuncionarios('historico-funcionario-id', false); 
+                renderizarHistorico(); 
+            }
+        }
+
+        function mostrarModalEdicao(id = null) {
+            const func = funcionarios.find(f => f.id === id);
+            if (!func) return;
+
+            document.getElementById('edit-id').value = func.id;
+            document.getElementById('edit-nome').value = func.nome;
+            document.getElementById('edit-cargo').value = func.cargo;
+            document.getElementById('edit-credito-mensal').value = func.creditoMensalRestante.toFixed(2);
+            document.getElementById('edit-vales-semestrais').value = func.valesRestantes;
+            
+            document.getElementById('modal-edicao').style.disiplay = 'block';
+        }
+        
+        function fecharModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // ======================================================================
+        // 3. FUNÇÕES DE CADASTRO
+        // ======================================================================
+
+        function adicionarFuncionario(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const cargo = document.getElementById('cargo').value;
+            const creditoMensal = parseFloat(document.getElementById('credito-mensal').value);
+            const valesSemestrais = parseInt(document.getElementById('vales-semestrais').value, 10);
+
+            const novoFuncionario = {
+                id: Date.now(),
+                nome,
+                cargo,
+                creditoMensalRestante: Math.min(creditoMensal, CREDITO_MENSAL_PADRAO),
+                valesRestantes: Math.min(valesSemestrais, MAX_VALES),
+                limiteCreditoMensal: CREDITO_MENSAL_PADRAO,
+                limiteVales: MAX_VALES, 
+                limiteValorVale: VALOR_MAX_VALE,
+                registrosUso: []
+            };
+
+            funcionarios.push(novoFuncionario);
+            salvarFuncionarios();
+            document.getElementById('form-cadastro').reset();
+            alert(`Funcionário ${nome} cadastrado com sucesso!`);
+        }
+
+        // ======================================================================
+        // 4. FUNÇÕES DE EDIÇÃO, EXCLUSÃO E GESTÃO
+        // ======================================================================
+
+        function salvarEdicao(event) {
+            event.preventDefault();
+
+            const id = parseInt(document.getElementById('edit-id').value);
+            const nome = document.getElementById('edit-nome').value;
+            const cargo = document.getElementById('edit-cargo').value;
+            const creditoMensal = parseFloat(document.getElementById('edit-credito-mensal').value);
+            const valesRestantes = parseInt(document.getElementById('edit-vales-semestrais').value, 10);
+
+            const index = funcionarios.findIndex(f => f.id === id);
+
+            if (index !== -1) {
+                funcionarios[index].nome = nome;
+                funcionarios[index].cargo = cargo;
+                
+                const limite = funcionarios[index].limiteCreditoMensal || CREDITO_MENSAL_PADRAO;
+                funcionarios[index].creditoMensalRestante = Math.min(creditoMensal, limite);
+                
+                funcionarios[index].valesRestantes = Math.min(valesRestantes, MAX_VALES);
+
+                salvarFuncionarios();
+                renderizarTabelaFuncionarios();
+                fecharModal('modal-edicao');
+                alert(`Funcionário ${nome} atualizado com sucesso!`);
+            } else {
+                alert('Erro: Funcionário não encontrado.');
+            }
+        }
+
+        function excluirFuncionario(id) {
+            if (confirm('Tem certeza que deseja excluir este funcionário e todos os seus registros?')) {
+                funcionarios = funcionarios.filter(f => f.id !== id);
+                salvarFuncionarios();
+                renderizarTabelaFuncionarios(); 
+                renderizarHistorico(); 
+                preencherSelectFuncionarios('uso-funcionario-id', true); 
+            }
+        }
+        
+        /**
+         * Exclui um registro de uso específico e reverte a transação
+         */
+        function excluirRegistroEspecifico(funcionarioId, registroId) {
+            const funcIndex = funcionarios.findIndex(f => f.id === funcionarioId);
+            if (funcIndex === -1) {
+                alert('Erro: Funcionário não encontrado.');
+                return;
+            }
+            
+            const func = funcionarios[funcIndex];
+            
+            const regIndex = func.registrosUso.findIndex(r => r.registroId === registroId);
+            if (regIndex === -1) {
+                alert('Erro: Registro não encontrado.');
+                return;
+            }
+
+            const registro = func.registrosUso[regIndex];
+
+            if (confirm(`Tem certeza que deseja excluir o registro:
+            "${registro.descricao} - ${formatarMoeda(registro.valor)}"?
+            
+            ATENÇÃO: Esta ação irá reverter a transação.
+            - Se for 'Crédito', o valor será DEVOLVIDO ao saldo.
+            - Se for 'Vale', 1 vale será DEVOLVIDO ao funcionário.`)) {
+                
+                // 1. Reverter a transação
+                if (registro.tipo === 'Crédito Mensal') {
+                    const limite = func.limiteCreditoMensal || CREDITO_MENSAL_PADRAO;
+                    func.creditoMensalRestante = Math.min(
+                        func.creditoMensalRestante + registro.valor, 
+                        limite
+                    );
+                } else if (registro.tipo === 'Vale Semestral') {
+                    func.valesRestantes = Math.min(
+                        func.valesRestantes + 1,
+                        func.limiteVales || MAX_VALES
+                    );
+                }
+
+                // 2. Excluir o registro
+                func.registrosUso.splice(regIndex, 1);
+
+                // 3. Salvar e atualizar tudo
+                salvarFuncionarios();
+                
+                renderizarHistorico(); 
+                renderizarTabelaFuncionarios(); 
+                preencherSelectFuncionarios('uso-funcionario-id', true); 
+                
+                alert('Registro excluído e transação revertida com sucesso!');
+            }
+        }
+
+
+        // ======================================================================
+        // 5. FUNÇÕES DE REGISTRO DE USO E RENOVAÇÃO
+        // ======================================================================
+
+        function preencherSelectFuncionarios(selectId, mostrarInfo) {
+            const select = document.getElementById(selectId);
+            const valorAtual = select.value; 
+            select.innerHTML = '<option value="">Selecione o Funcionário</option>';
+
+            funcionarios.sort((a, b) => a.nome.localeCompare(b.nome));
+
+            funcionarios.forEach(f => {
+                let info = '';
+                if (mostrarInfo) {
+                    info = ` (Crédito: ${formatarMoeda(f.creditoMensalRestante)} | Vales: ${f.valesRestantes})`;
+                }
+                const option = document.createElement('option');
+                option.value = f.id;
+                option.textContent = `${f.nome} (${f.cargo})${info}`;
+                select.appendChild(option);
+            });
+            
+            if (valorAtual) {
+                 select.value = valorAtual;
+            }
+        }
+
+        function registrarUso(event) {
+            event.preventDefault();
+
+            const id = parseInt(document.getElementById('uso-funcionario-id').value);
+            const tipo = document.getElementById('tipo-uso').value;
+            const valor = parseFloat(document.getElementById('valor-uso').value);
+            const descricao = document.getElementById('descricao-uso').value || 'Sem descrição';
+            const statusDiv = document.getElementById('uso-status');
+
+            statusDiv.className = 'status-message';
+            statusDiv.textContent = '';
+
+            const func = funcionarios.find(f => f.id === id);
+
+            if (!func) {
+                statusDiv.classList.add('error');
+                statusDiv.textContent = 'Erro: Funcionário não encontrado.';
+                return;
+            }
+            
+            const registro = {
+                registroId: Date.now() + Math.random(), 
+                data: new Date().toLocaleDateString('pt-BR'),
+                tipo: tipo === 'credito' ? 'Crédito Mensal' : 'Vale Semestral',
+                valor: valor,
+                descricao: descricao
+            };
+
+            let sucesso = false;
+
+            if (tipo === 'credito') {
+                if (valor > func.creditoMensalRestante) {
+                    statusDiv.classList.add('error');
+                    statusDiv.textContent = `Uso negado. Valor (${formatarMoeda(valor)}) excede o Crédito Mensal restante (${formatarMoeda(func.creditoMensalRestante)}).`;
+                } else {
+                    func.creditoMensalRestante -= valor;
+                    if (!func.registrosUso) func.registrosUso = [];
+                    func.registrosUso.push(registro);
+                    sucesso = true;
+                }
+            } else if (tipo === 'vale') {
+                const limiteValorVale = func.limiteValorVale || VALOR_MAX_VALE;
+                
+                if (func.valesRestantes <= 0) {
+                    statusDiv.classList.add('error');
+                    statusDiv.textContent = 'Uso negado. O funcionário não possui vales restantes neste semestre.';
+                } else if (valor > limiteValorVale) {
+                     statusDiv.classList.add('error');
+                    statusDiv.textContent = `Uso negado. Valor (${formatarMoeda(valor)}) excede o valor máximo de vale (${formatarMoeda(limiteValorVale)}).`;
+                } else {
+                    func.valesRestantes -= 1;
+                    if (!func.registrosUso) func.registrosUso = [];
+                    func.registrosUso.push(registro);
+                    sucesso = true;
+                }
+            }
+
+            if (sucesso) {
+                salvarFuncionarios();
+                document.getElementById('form-uso').reset();
+                statusDiv.classList.add('success');
+                statusDiv.textContent = `Uso de ${registro.tipo} no valor de ${formatarMoeda(valor)} registrado com sucesso!`;
+                preencherSelectFuncionarios('uso-funcionario-id', true);
+            }
+        }
+
+        function renovarCicloMensal() {
+            if (confirm(`Tem certeza que deseja renovar o Crédito Mensal para TODOS os funcionários? Esta ação não pode ser desfeita.`)) {
+                funcionarios.forEach(f => {
+                    const limite = f.limiteCreditoMensal || CREDITO_MENSAL_PADRAO;
+                    f.creditoMensalRestante = limite;
+                });
+                salvarFuncionarios();
+                renderizarTabelaFuncionarios();
+                alert('Crédito Mensal renovado para todos os funcionários!');
+            }
+        }
+
+        function renovarCicloValesTodos() {
+            if (confirm(`Tem certeza que deseja renovar os Vales Semestrais (para ${MAX_VALES} vales) para TODOS os funcionários?`)) {
+                funcionarios.forEach(f => {
+                    const limiteVales = f.limiteVales || MAX_VALES;
+                    f.valesRestantes = limiteVales;
+                });
+                salvarFuncionarios();
+                renderizarTabelaFuncionarios();
+                alert('Vales Semestrais renovados para todos os funcionários!');
+            }
+        }
+
+
+        // ======================================================================
+        // 6. RENDERIZAÇÃO DA TABELA (Listagem e Histórico)
+        // ======================================================================
+
+        function renderizarTabelaFuncionarios() {
+            const tbody = document.querySelector('#tabela-funcionarios tbody');
+            tbody.innerHTML = ''; 
+
+            funcionarios.sort((a, b) => a.nome.localeCompare(b.nome));
+
+            funcionarios.forEach(func => {
+                const row = tbody.insertRow();
+                
+                const limiteCredito = func.limiteCreditoMensal || CREDITO_MENSAL_PADRAO;
+                const limiteVales = func.limiteVales || MAX_VALES;
+                const valorMaxVale = func.limiteValorVale || VALOR_MAX_VALE;
+
+                row.insertCell().innerHTML = `<strong>${func.nome}</strong><br><small>${func.cargo}</small>`;
+                
+                row.insertCell().textContent = `${formatarMoeda(func.creditoMensalRestante)} / ${formatarMoeda(limiteCredito)}`;
+
+                row.insertCell().textContent = `${func.valesRestantes} / ${limiteVales} (Máx. ${formatarMoeda(valorMaxVale)} cada)`;
+                
+                const acoesCell = row.insertCell();
+                acoesCell.classList.add('action-buttons');
+                
+                const editBtn = document.createElement('button');
+                editBtn.textContent = 'Editar';
+                editBtn.className = 'btn-edit';
+                editBtn.onclick = () => mostrarModalEdicao(func.id);
+                acoesCell.appendChild(editBtn);
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Excluir';
+                deleteBtn.className = 'btn-delete';
+                deleteBtn.onclick = () => excluirFuncionario(func.id);
+                acoesCell.appendChild(deleteBtn);
+            });
+        }
+        
+        function renderizarHistorico() {
+            const id = parseInt(document.getElementById('historico-funcionario-id').value);
+            const container = document.getElementById('historico-container');
+            const tbody = document.querySelector('#tabela-historico tbody');
+            tbody.innerHTML = '';
+            
+            const func = funcionarios.find(f => f.id === id);
+            
+            if (!func || !func.registrosUso || func.registrosUso.length === 0) {
+                container.querySelector('p').style.display = 'block';
+                container.querySelector('p').textContent = func ? 'Nenhum registro de uso para este funcionário.' : 'Selecione um funcionário para ver seu histórico.';
+                container.querySelector('table').style.display = 'none';
+                return;
+            }
+            
+            container.querySelector('p').style.display = 'none';
+            container.querySelector('table').style.display = 'table'; 
+            
+            // Exibe os registros mais recentes primeiro
+            const registrosInvertidos = [...func.registrosUso].reverse();
+            
+            registrosInvertidos.forEach(reg => {
+                const row = tbody.insertRow();
+                row.insertCell().textContent = reg.data;
+                row.insertCell().textContent = reg.tipo;
+                row.insertCell().textContent = reg.descricao;
+                row.insertCell().textContent = formatarMoeda(reg.valor);
+                
+                const acaoCell = row.insertCell();
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Excluir';
+                deleteBtn.className = 'btn-delete-record';
+                deleteBtn.onclick = () => excluirRegistroEspecifico(func.id, reg.registroId); 
+                acaoCell.appendChild(deleteBtn);
+                
+                if(reg.tipo === 'Vale Semestral') {
+                    row.style.backgroundColor = '#fffbe6'; 
+                }
+            });
+        }
+
+
+    // ======================================================================
+        // 7. INICIALIZAÇÃO E EVENT LISTENERS
+        // ======================================================================
+// ======================================================================
+//  FUNÇÃO DE IMPRESSÃO INDIVIDUAL (AGRUPADA POR MÊS + TOTAIS)
+// ======================================================================
+function imprimirHistorico() {
+    const funcionarioId = document.getElementById('historico-funcionario-id').value;
+    if (!funcionarioId) {
+        alert('Selecione um funcionário para imprimir o histórico.');
+        return;
+    }
+
+    const func = funcionarios.find(f => String(f.id) === String(funcionarioId));
+    if (!func) {
+        alert('Funcionário não encontrado.');
+        return;
+    }
+
+    const registros = func.registrosUso || [];
+    if (registros.length === 0) {
+        alert('Este funcionário ainda não possui registros de uso.');
+        return;
+    }
+
+    // Agrupa os registros por mês/ano
+    const registrosPorMes = {};
+    registros.forEach(reg => {
+        const [dia, mes, ano] = reg.data.split('/');
+        const chave = `${mes}/${ano}`;
+        if (!registrosPorMes[chave]) registrosPorMes[chave] = [];
+        registrosPorMes[chave].push(reg);
+    });
+
+    // Cria nova janela para impressão
+    const novaJanela = window.open('', '_blank');
+    novaJanela.document.write(`
+        <html>
+        <head>
+            <title>Histórico de Uso - ${func.nome}</title>
+            <style>
+                body { font-family: Arial, sans-serif; padding: 20px; }
+                h1 { color: #D02B2E; text-align: center; margin-bottom: 10px; }
+                h2 { color: #004085; border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-top: 30px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                th { background-color: #004085; color: white; }
+                tr:nth-child(even) { background-color: #f9f9f9; }
+                .total { text-align: right; font-weight: bold; margin-top: 20px; font-size: 1.05em; }
+                .total-geral { text-align: right; font-weight: bold; margin-top: 30px; font-size: 1.1em; }
+            </style>
+        </head>
+        <body>
+            <h1>Histórico de Uso - ${func.nome}</h1>
+            <p><strong>Cargo:</strong> ${func.cargo || '---'}</p>
+            <p><strong>Data de emissão:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
+    `);
+
+    let totalGeral = 0;
+
+    // Percorre cada mês em ordem cronológica
+    Object.keys(registrosPorMes).sort((a,b) => {
+        const [ma, aa] = a.split('/');
+        const [mb, ab] = b.split('/');
+        return new Date(aa, ma-1) - new Date(ab, mb-1);
+    }).forEach(mesAno => {
+        const registrosMes = registrosPorMes[mesAno];
+        let totalMes = 0;
+
+        novaJanela.document.write(`<h2>Mês: ${formatarMesAno(mesAno)}</h2>`);
+        novaJanela.document.write(`
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `);
+
+        registrosMes.forEach(reg => {
+            totalMes += reg.valor || 0;
+            totalGeral += reg.valor || 0;
+            novaJanela.document.write(`
+                <tr>
+                    <td>${reg.data}</td>
+                    <td>${reg.tipo}</td>
+                    <td>${reg.descricao}</td>
+                    <td>${(reg.valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td>
+                </tr>
+            `);
+        });
+
+        novaJanela.document.write(`
+                </tbody>
+            </table>
+            <p class="total">Total do mês ${formatarMesAno(mesAno)}: 
+                ${totalMes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </p>
+        `);
+    });
+
+    novaJanela.document.write(`
+        <hr>
+        <p class="total-geral">
+            Total geral acumulado: ${totalGeral.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+        </p>
+        </body>
+        </html>
+    `);
+
+    novaJanela.document.close();
+    novaJanela.print();
+}
+
+      // ======================================================================
+//  FUNÇÃO DE IMPRESSÃO GERAL (AGRUPADA POR MÊS + TOTAIS)
+// ======================================================================
+function imprimirHistoricoGeral() {
+    if (!funcionarios || funcionarios.length === 0) {
+        alert('Nenhum funcionário cadastrado.');
+        return;
+    }
+
+    // Agrupar todos os registros por mês/ano
+    const registrosPorMes = {}; 
+    funcionarios.forEach(func => {
+        if (!func.registrosUso) return;
+        func.registrosUso.forEach(reg => {
+            const [dia, mes, ano] = reg.data.split('/');
+            const chave = `${mes}/${ano}`; // Ex: "08/2025"
+            if (!registrosPorMes[chave]) registrosPorMes[chave] = [];
+            registrosPorMes[chave].push({
+                funcionario: func.nome,
+                cargo: func.cargo,
+                tipo: reg.tipo,
+                descricao: reg.descricao,
+                valor: reg.valor,
+                data: reg.data
+            });
+        });
+    });
+
+    // Criar a janela de impressão
+    const novaJanela = window.open('', '_blank');
+    novaJanela.document.write(`
+        <html>
+        <head>
+            <title>Histórico Geral - Gugê Pães e Conveniência</title>
+            <style>
+                body { font-family: Arial, sans-serif; padding: 20px; }
+                h1 { color: #D02B2E; text-align: center; margin-bottom: 30px; }
+                h2 { color: #004085; border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-top: 40px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; }
+                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 0.9em; }
+                th { background-color: #004085; color: white; }
+                tr:nth-child(even) { background-color: #f9f9f9; }
+                p { margin: 5px 0; }
+                .sem-registros { color: #888; font-style: italic; }
+                .total-geral { text-align: right; font-weight: bold; margin-top: 30px; font-size: 1.1em; }
+            </style>
+        </head>
+        <body>
+            <h1>Histórico Geral de Uso</h1>
+            <p><strong>Data de emissão:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
+    `);
+
+    let totalGeral = 0;
+
+    // Percorre cada mês agrupado
+    Object.keys(registrosPorMes).sort((a,b) => {
+        const [ma, aa] = a.split('/');
+        const [mb, ab] = b.split('/');
+        return new Date(aa, ma-1) - new Date(ab, mb-1);
+    }).forEach(mesAno => {
+        const registros = registrosPorMes[mesAno];
+        let totalMes = 0;
+
+        novaJanela.document.write(`<h2>Mês: ${formatarMesAno(mesAno)}</h2>`);
+        novaJanela.document.write(`
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Funcionário</th>
+                        <th>Cargo</th>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `);
+
+        registros.forEach(reg => {
+            totalMes += reg.valor;
+            totalGeral += reg.valor;
+            novaJanela.document.write(`
+                <tr>
+                    <td>${reg.data}</td>
+                    <td>${reg.funcionario}</td>
+                    <td>${reg.cargo}</td>
+                    <td>${reg.tipo}</td>
+                    <td>${reg.descricao}</td>
+                    <td>${reg.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td>
+                </tr>
+            `);
+        });
+
+        novaJanela.document.write(`
+                </tbody>
+            </table>
+            <p class="total-geral">Total do mês ${formatarMesAno(mesAno)}: 
+            ${totalMes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+        `);
+    });
+
+    novaJanela.document.write(`
+        <hr>
+        <p class="total-geral">Total geral acumulado: 
+        ${totalGeral.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+        </body>
+        </html>
+    `);
+
+    novaJanela.document.close();
+    novaJanela.print();
+}
+
+// ======================================================================
+// FUNÇÃO AUXILIAR PARA FORMATAR "08/2025" EM "Agosto de 2025"
+// ======================================================================
+function formatarMesAno(chave) {
+    const [mes, ano] = chave.split('/');
+    const nomesMeses = [
+        'Janeiro','Fevereiro','Março','Abril','Maio','Junho',
+        'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'
+    ];
+    return `${nomesMeses[parseInt(mes) - 1]} de ${ano}`;
+}
+
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarFuncionarios();
+
+            // --- CORREÇÃO DA INICIALIZAÇÃO PARA GARANTIR QUE APENAS 'INÍCIO' ESTEJA ATIVA ---
+
+            // 1. Esconde todos os conteúdos de aba (para garantir)
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // 2. Remove o estado 'active' de todos os botões de aba
+            const tablinks = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // 3. Ativa *somente* o conteúdo da aba 'home'
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('home').classList.add('active');
+            
+            // 4. Ativa *somente* o botão da aba 'Início' (que é o primeiro)
+            document.querySelector('.tabs .tab-button:first-child').classList.add('active');
+            
+            // --- FIM DA CORREÇÃO ---
+
+
+            document.getElementById('form-cadastro').addEventListener('submit', adicionarFuncionario);
+            document.getElementById('form-uso').addEventListener('submit', registrarUso);
+            document.getElementById('form-edicao').addEventListener('submit', salvarEdicao);
+            
+            // Fecha modal ao clicar fora
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            }
+            
+            // Ouve mudanças de armazenamento de outros arquivos (como o caixa.html)
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_KEY) {
+                    carregarFuncionarios();
+                    // Atualiza todas as abas abertas, se aplicável
+                    if (document.getElementById('listagem').classList.contains('active')) {
+                       renderizarTabelaFuncionarios(); 
+                    }
+                    if (document.getElementById('uso-credito').classList.contains('active')) {
+                       preencherSelectFuncionarios('uso-funcionario-id', true);
+                    }
+                    if (document.getElementById('historico').classList.contains('active')) {
+                       renderizarHistorico();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
